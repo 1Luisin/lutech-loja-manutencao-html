@@ -493,6 +493,11 @@
         box-shadow: var(--shadow);
       }
 
+      .photo-frame-wide {
+        grid-column: 1 / -1;
+        aspect-ratio: 16 / 9;
+      }
+
       .photo-frame img {
         width: 100%;
         height: 100%;
