@@ -296,6 +296,10 @@
 
       .hero-card-logo {
         background-image: url("logo-lutech-instagram-hd.jpg");
+        background-image: image-set(
+          url("logo-lutech-instagram-hd.webp") type("image/webp"),
+          url("logo-lutech-instagram-hd.jpg") type("image/jpeg")
+        );
         background-position: center;
         background-repeat: no-repeat;
         background-size: contain;
@@ -396,6 +400,34 @@
         font-weight: 700;
         background: rgba(22, 140, 141, 0.1);
         color: var(--brand);
+      }
+
+      .service-card {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .service-card p {
+        flex: 1;
+      }
+
+      .text-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        color: #157678;
+        font-weight: 800;
+        line-height: 1.45;
+      }
+
+      .text-link::after {
+        content: "→";
+        transition: transform 180ms ease;
+      }
+
+      .text-link:hover::after {
+        transform: translateX(4px);
       }
 
       .glass h3 {
@@ -608,15 +640,132 @@
         color: #276f73;
       }
 
-      .reveal {
+      .js .reveal {
         opacity: 0;
         transform: translateY(26px);
         transition: opacity 700ms ease, transform 700ms ease;
       }
 
-      .reveal.is-visible {
+      .js .reveal.is-visible {
         opacity: 1;
         transform: translateY(0);
+      }
+
+      .service-page-main {
+        padding: 34px 0 24px;
+      }
+
+      .breadcrumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 18px;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .breadcrumbs a {
+        color: #157678;
+        font-weight: 700;
+      }
+
+      .service-detail-hero {
+        padding: 34px;
+      }
+
+      .service-detail-hero h1 {
+        max-width: 16ch;
+        margin: 8px 0 18px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(2.35rem, 5vw, 4.7rem);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+      }
+
+      .service-detail-hero > p {
+        max-width: 68ch;
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.75;
+      }
+
+      .service-detail-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+        gap: 22px;
+        margin-top: 22px;
+        align-items: start;
+      }
+
+      .service-detail-content,
+      .service-detail-aside {
+        padding: 28px;
+      }
+
+      .service-detail-content h2,
+      .service-detail-aside h2 {
+        margin: 0 0 14px;
+        font-family: "Space Grotesk", sans-serif;
+        font-size: clamp(1.55rem, 2.5vw, 2.35rem);
+        letter-spacing: -0.035em;
+      }
+
+      .service-detail-content h2:not(:first-child) {
+        margin-top: 34px;
+      }
+
+      .service-detail-content h3 {
+        margin: 24px 0 8px;
+      }
+
+      .service-detail-content p,
+      .service-detail-aside p,
+      .service-detail-content li {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .check-list {
+        display: grid;
+        gap: 11px;
+        padding: 0;
+        list-style: none;
+      }
+
+      .check-list li {
+        position: relative;
+        padding-left: 28px;
+      }
+
+      .check-list li::before {
+        content: "✓";
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: var(--brand);
+        font-weight: 900;
+      }
+
+      .service-nav-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      .service-nav-list a {
+        padding: 12px 14px;
+        border: 1px solid rgba(23, 49, 61, 0.1);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.56);
+        color: #157678;
+        font-weight: 750;
+      }
+
+      .service-nav-list a[aria-current="page"] {
+        color: var(--text);
+        background: rgba(22, 140, 141, 0.1);
+        border-color: rgba(22, 140, 141, 0.22);
       }
 
       @media (max-width: 1080px) {
@@ -638,6 +787,10 @@
 
         .nav {
           display: none;
+        }
+
+        .service-detail-grid {
+          grid-template-columns: 1fr;
         }
       }
 
@@ -691,7 +844,10 @@
 
         .hero-copy,
         .cta-panel,
-        .glass {
+        .glass,
+        .service-detail-hero,
+        .service-detail-content,
+        .service-detail-aside {
           padding: 22px;
         }
 
@@ -763,6 +919,6 @@
 
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
-        .button, .reveal { transition: none; }
+        .button, .reveal, .text-link::after { transition: none; }
         .button:hover { transform: none; }
       }
